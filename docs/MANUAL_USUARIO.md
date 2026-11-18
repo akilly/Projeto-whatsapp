@@ -1,6 +1,6 @@
 # Manual do Hanne
 
-Guia completo para o dia a dia do ateliê: atender pelo WhatsApp, responder sozinho o que se repete, montar orçamentos, lembrar tarefas e cuidar do estoque.
+Guia completo para o dia a dia do ateliê: atender pelo WhatsApp, responder sozinho o que se repete, lembrar tarefas e anotar o que falta comprar.
 
 > **Em uma frase:** o Hanne junta as conversas do seu WhatsApp, mostra o que cada cliente quer (com prioridade) e deixa tudo pronto para você responder, orçar e acompanhar. Nada é enviado à cliente sem você tocar em enviar, exceto as mensagens automáticas que você mesma ligar.
 
@@ -11,15 +11,13 @@ Guia completo para o dia a dia do ateliê: atender pelo WhatsApp, responder sozi
 3. [Conectar o WhatsApp](#3-conectar-o-whatsapp)
 4. [Atendimentos](#4-atendimentos)
 5. [Automação](#5-automação)
-6. [Orçamentos](#6-orçamentos)
-7. [Tarefas](#7-tarefas)
-8. [Estoque](#8-estoque)
-9. [Serviços](#9-serviços)
-10. [Configurações](#10-configurações)
-11. [Excluir registros](#11-excluir-registros)
-12. [Dicas de uso](#12-dicas-de-uso)
-13. [Problemas comuns](#13-problemas-comuns)
-14. [Glossário](#14-glossário)
+6. [Tarefas](#6-tarefas)
+7. [Lista de compras](#7-lista-de-compras)
+8. [Configurações](#8-configurações)
+9. [Excluir registros](#9-excluir-registros)
+10. [Dicas de uso](#10-dicas-de-uso)
+11. [Problemas comuns](#11-problemas-comuns)
+12. [Glossário](#12-glossário)
 
 ---
 
@@ -33,8 +31,8 @@ Abra o endereço do ateliê no navegador, digite o **e-mail** e a **senha**. No 
 
 | Onde | O que tem |
 |---|---|
-| **Menu lateral** (no celular: barra de baixo e botão ☰) | Visão geral, Atendimentos, Orçamentos, Tarefas, Estoque, Serviços, Automação, Configurações e Ajuda. |
-| **Busca** (topo, atalho `Ctrl + K` ou `⌘ K`) | Encontra conversas, orçamentos, tarefas, serviços e produtos de uma vez. |
+| **Menu lateral** (no celular: barra de baixo e botão ☰) | Visão geral, Atendimentos, Tarefas, Lista de compras, Automação, Configurações e Ajuda. |
+| **Busca** (topo, atalho `Ctrl + K` ou `⌘ K`) | Encontra conversas, tarefas e itens da lista de compras de uma vez. |
 | **Claro / Escuro** (topo) | Troca o tema. A escolha fica salva neste aparelho. |
 | **Sino** (topo) | Junta os alertas que pedem atenção. |
 | **Modo de foco** (menu lateral) | Esconde distrações. As prioridades continuam visíveis. |
@@ -48,7 +46,7 @@ O Hanne funciona no navegador do celular. Na barra de baixo ficam os atalhos pri
 
 ### Salvamento
 
-Orçamentos, tarefas, estoque e serviços são salvos no servidor quando você confirma. Se não conseguir salvar, o sistema avisa e mantém o que você digitou na tela para você tentar de novo; confira o indicador de sincronização antes de sair. As conversas do WhatsApp ficam no servidor e continuam chegando mesmo com o site fechado.
+Tarefas e a lista de compras são salvas no servidor quando você confirma. Se não conseguir salvar, o sistema avisa e mantém o que você digitou na tela para você tentar de novo; confira o indicador de sincronização antes de sair. As conversas do WhatsApp ficam no servidor e continuam chegando mesmo com o site fechado.
 
 ---
 
@@ -56,12 +54,12 @@ Orçamentos, tarefas, estoque e serviços são salvos no servidor quando você c
 
 A primeira tela mostra o que merece atenção hoje:
 
-- **Faixa do topo:** quantas tarefas são para hoje, quantas estão atrasadas e quantos orçamentos estão abertos, com os atalhos **Novo orçamento** e **Nova tarefa**.
+- **Faixa do topo:** quantas tarefas são para hoje, quantas estão atrasadas e quantos itens faltam comprar, com os atalhos **Nova tarefa** e **Lista de compras**.
 - **WhatsApp:** "N conversas pendentes no WhatsApp". Toque para abrir a caixa de conversas.
 - **Atendimentos pendentes:** o mesmo número, em destaque, com a lembrança de que as conversas são separadas por assunto e prioridade.
-- **Tarefas para hoje**, **Tarefas atrasadas**, **Orçamentos avaliados** e **Estoque baixo:** quatro contadores. Toque em **Ver registros** para abrir a lista já filtrada.
+- **Tarefas para hoje**, **Tarefas atrasadas** e **Para comprar:** três contadores. Toque em **Ver registros** para abrir a lista já filtrada.
 - **Tarefas:** as próximas atividades, com a prioridade de cada uma.
-- **Orçamentos aguardando:** os que faltam informações ou estão em avaliação, e os produtos com estoque baixo.
+- **Lista de compras:** quantos itens ainda faltam comprar.
 
 O sino no topo junta os alertas prioritários.
 
@@ -158,9 +156,9 @@ Abaixo, as **Ferramentas** (toque para abrir):
 
 - **Resumo da conversa:** a IA resume o que a cliente pediu e o que falta responder.
 - **Sugestão de resposta:** a IA escreve um rascunho no campo de resposta. Você revisa, edita e envia.
-- **Orçamentos e tarefas:** mostra o que já foi criado a partir da conversa. **Criar orçamento** e **Criar tarefa** levam o nome, o telefone e a origem já preenchidos.
+- **Tarefas:** mostra as tarefas já criadas a partir da conversa. **Criar tarefa** leva o nome, o telefone e a origem já preenchidos.
 
-No topo à direita: **Resolver / Reabrir** e o menu **⋮** (Criar orçamento, Criar tarefa, Excluir conversa).
+No topo à direita: **Resolver / Reabrir** e o menu **⋮** (Criar tarefa, Excluir conversa).
 
 > **Resolver** só organiza a sua lista. Uma nova mensagem da cliente reabre a pendência automaticamente.
 
@@ -293,70 +291,33 @@ O seletor **IA ligada/desligada** controla se a IA separa as conversas. Desligad
 
 ---
 
-## 6. Orçamentos
+## 6. Tarefas
 
-Cada orçamento guarda **contato**, **serviço**, **etapa**, **valor**, **contexto** (histórico e o que falta saber), **perguntas para a cliente** e até **3 fotos**.
-
-**Etapas:** Faltam informações → Em avaliação → Avaliado → Encerrado. Para marcar como **Avaliado**, defina o valor.
-
-Como criar:
-
-- Pelo botão **Novo orçamento** (Visão geral ou Orçamentos), ou
-- Dentro de uma conversa, com **Criar orçamento**: o contato e a origem já vêm preenchidos.
-
-Ferramentas na ficha:
-
-- **Perguntas pelo WhatsApp:** abre a mensagem pronta com as perguntas para você revisar e enviar.
-- **Copiar perguntas:** copia o texto.
-- **Criar tarefa:** gera um lembrete ligado ao orçamento.
-- **Abrir conversa:** volta para a conversa de origem.
-
-Use os filtros no topo para achar rápido: **Todos**, **Em andamento**, **Faltam informações**, **Em avaliação**, **Avaliados** e **Encerrados**. O botão **Avaliar**, em cada linha, abre a ficha. **Exportar** gera CSV ou PDF.
-
-> A definição do procedimento e do preço é sempre sua. As fotos são organizadas sem análise visual por IA.
-
----
-
-## 7. Tarefas
-
-Lembretes com **título**, **prazo**, **prioridade** (Alta, Média, Baixa) e **área** (Atendimento, Orçamento, Estoque, Serviços ou Operação).
+Lembretes com **título**, **prazo**, **prioridade** (Alta, Média, Baixa) e **área** (Atendimento, Compras ou Operação).
 
 - Toque no **círculo** para concluir. A tarefa vai para o filtro **Concluídas**.
 - Filtros: **Pendentes**, **Atrasadas**, **Concluídas** e **Todas**.
 - Prazo vencido e não concluída aparece como **atraso**.
-- A tarefa pode guardar o **contato**, o **orçamento** e a **conversa** de origem.
+- A tarefa pode guardar o **contato** e a **conversa** de origem.
 
 Crie pelo botão **Nova tarefa**, ou dentro de uma conversa com **Criar tarefa** ("Responder Maria" já vem preenchido). **Exportar** gera CSV ou PDF.
 
 ---
 
-## 8. Estoque
+## 7. Lista de compras
 
-Controle simples do que você tem, usa e precisa repor. Tudo é lançado à mão, quando acontece. A tela tem duas abas: **Produtos** (o saldo de cada um) e **Movimentações** (o histórico). Os botões do topo são **Cadastrar produto**, **Registrar entrada** e **Registrar uso**, e **Exportar estoque** gera CSV ou PDF.
+O que falta comprar para o ateliê.
 
-1. **Cadastrar produto:** nome, marca, unidade (**g**, **ml** ou **un**), tamanho da embalagem, preço da embalagem (opcional), quantidade que você tem hoje e **estoque mínimo**.
-2. **Entrada** (aparece no histórico como *Compra*): quando chega produto. O valor pago é opcional; com ele o **custo médio** é atualizado.
-3. **Uso:** quando você usa o produto. **Perda:** quando algo se perde ou estraga. Ambos reduzem o saldo.
-4. **Conferir custo:** informe o preço atual quando o custo aparecer como **a conferir**.
+- **Adicionar:** escreva o item e, se quiser, uma **observação** (quantidade, marca, tamanho).
+- Toque no **círculo** quando comprar. O item vai para o fim da lista.
+- **Editar** muda o nome ou a observação; **Tirar da lista** apaga o item.
+- **Limpar comprados** tira da lista, de uma vez, todos os itens já comprados.
 
-**Custo a conferir** significa que falta informação de custo: não é tratado como custo zero.
-
-Os tipos de movimento são **Estoque inicial**, **Compra**, **Uso**, **Perda** e **Custo conferido**. Corrigir um movimento recalcula o saldo e o custo das saídas seguintes. Produtos com saldo **igual ou abaixo do mínimo** aparecem como **Repor** e na Visão geral.
+A quantidade de itens para comprar aparece na Visão geral e na busca. **Exportar** inclui a lista em CSV ou PDF.
 
 ---
 
-## 9. Serviços
-
-O catálogo do ateliê: **nome**, **descrição**, **duração**, **produtos usados** e **orientações antes e depois** do procedimento.
-
-- Os serviços aparecem na escolha do orçamento.
-- As orientações ajudam a responder às clientes.
-- Se um serviço for excluído, os orçamentos antigos guardam o nome dele.
-- **Ver detalhes** abre a ficha; **Novo serviço** cria um; **Exportar** gera CSV ou PDF.
-
----
-
-## 10. Configurações
+## 8. Configurações
 
 | Seção | O que faz |
 |---|---|
@@ -374,14 +335,14 @@ A IA classifica conversas, resume e sugere respostas. Ela **só sugere**: nada �
 
 ---
 
-## 11. Excluir registros
+## 9. Excluir registros
 
-- **Orçamentos, tarefas, estoque, serviços:** use **Excluir registro** no topo da tela, ou o botão **Excluir** dentro da ficha. Antes de apagar, o sistema mostra **o que será apagado** e **o que só perde o vínculo**, e pede a **senha da conta**. A exclusão é definitiva.
+- **Tarefas e itens da lista de compras:** use **Excluir registro** no topo da tela, ou o botão **Excluir** dentro da ficha. Antes de apagar, o sistema mostra **o que será apagado** e **o que só perde o vínculo**, e pede a **senha da conta**. A exclusão é definitiva.
 - **Conversas e mensagens do WhatsApp:** dentro da conversa, no menu **⋮ → Excluir conversa**, ou no ícone de lixeira de uma mensagem. Isso apaga só do sistema (veja [Excluir uma conversa ou mensagem](#48-excluir-uma-conversa-ou-mensagem)).
 
 ---
 
-## 12. Dicas de uso
+## 10. Dicas de uso
 
 - **Tocar fora fecha:** menus, o painel de emojis, a ajuda da tela e as janelas fecham com **um toque fora** (ou **Esc** no computador).
 - **Confirmação ao sair:** se você escreveu algo e tentar fechar ou sair, o sistema pergunta se quer **continuar editando** ou **descartar**. Isso vale para janelas com campos preenchidos, para a página Automação com alterações e para o texto de uma nova conversa.
@@ -392,7 +353,7 @@ A IA classifica conversas, resume e sugere respostas. Ela **só sugere**: nada �
 
 ---
 
-## 13. Problemas comuns
+## 11. Problemas comuns
 
 ### A mensagem da cliente não chegou
 
@@ -440,7 +401,7 @@ Não. Nota interna nunca é enviada. Ela é identificada pelo balão amarelo e p
 
 ---
 
-## 14. Glossário
+## 12. Glossário
 
 | Termo | Significado |
 |---|---|

@@ -315,3 +315,15 @@ html .wa-onboarding .wa-checklist li p { margin: 0; color: var(--muted); }
 /* Visão geral com três indicadores (sem orçamentos e estoque) */
 @media (min-width: 761px) { .stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .stats.three > :last-child { grid-column: 1 / -1; } }
+
+/* Atalhos de mensagem: lista que abre ao digitar "/" na caixa de resposta */
+.quick-replies { position: absolute; left: 0; right: 0; top: 100%; z-index: 40; margin-top: 4px; max-height: min(340px, 40vh); overflow-y: auto; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-solid); box-shadow: 0 14px 40px rgba(20, 10, 12, .18); }
+[data-form="wa-send"] .quick-replies { top: auto; bottom: 100%; margin: 0 0 4px; }
+.quick-replies-hint { margin: 2px 6px 6px; font-size: 12px; color: var(--muted); }
+.quick-reply { display: grid; gap: 2px; padding: 9px 10px; border-radius: 10px; cursor: pointer; }
+.quick-reply strong { color: var(--accent); font-size: 13px; }
+.quick-reply span { font-weight: 600; font-size: 14px; color: var(--ink); }
+.quick-reply small { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quick-reply.active, .quick-reply:hover { background: var(--accent-soft); }
+.quick-reply-row p { white-space: normal; }
+kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: .9em; }

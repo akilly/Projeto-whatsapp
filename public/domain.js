@@ -6,6 +6,7 @@
  * Referências: docs/DOCUMENTACAO_TECNICA.md.
  */
 import { deletionBlock, removableCollections } from './deletion.js';
+import { quickRepliesIssue } from './quick-replies.js';
 
 /** Versão do formato salvo. A versão 3 tinha orçamentos, serviços e estoque; migrateState converte. */
 export const SCHEMA = 4;
@@ -111,6 +112,8 @@ export function validateState(s, previous = null) {
     const text = (v, max) => v === undefined || v === null || (typeof v === 'string' && v.length <= max);
     if (!s.settings || typeof s.settings.name !== 'string' || !s.settings.name.trim() || s.settings.name.length > 100) fail('Configurações inválidas.');
     if (s.settings.responseMinutes !== undefined && (!Number.isInteger(s.settings.responseMinutes) || s.settings.responseMinutes < 5 || s.settings.responseMinutes > 1440)) fail('Prazo de resposta inválido.');
+    const repliesIssue = quickRepliesIssue(s.settings.quickReplies);
+    if (repliesIssue) fail(repliesIssue);
     for (const v of s.conversations) {
         const issue = contactIssue(v.contact);
         if (issue) fail(issue);

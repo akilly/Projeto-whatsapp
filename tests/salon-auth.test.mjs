@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,readdirSync} from 'node:fs';
-import {handleAuth,salonIdentity,authorizeRequest,derive,timingEqual} from '../lib/salon-auth.mjs';
+import {handleAuth,salonIdentity,authorizeRequest,renewSession,loginRedirect,derive,timingEqual} from '../lib/salon-auth.mjs';
 import {isWebhookPath} from '../lib/whatsapp-handler.mjs';
 const owner='09ae2a95-650c-4113-8388-7df822b1c7e9',origin='https://hanne.test',env={SETUP_TOKEN:'codigo-de-configuracao-123'};
 // Cabeçalhos de plataforma enviados pelo cliente nunca podem conceder acesso fora da hospedagem original.
@@ -125,3 +125,35 @@ test('troca de e-mail com envio configurado: só muda depois do link enviado ao 
 test('migração: a conta única existente vira a titular com o mesmo owner_id',async()=>{const sql=new DatabaseSync(':memory:'),files=readdirSync(new URL('../drizzle/',import.meta.url)).filter(x=>x.endsWith('.sql')).sort(),run=f=>sql.exec(readFileSync(new URL('../drizzle/'+f,import.meta.url),'utf8').replaceAll('--> statement-breakpoint',''));
   for(const f of files.filter(f=>f<'0007'))run(f);sql.prepare('INSERT INTO salon_credentials (id,owner_id,email,salt,password_hash) VALUES (1,?,?,?,?)').run(owner,' Hanne@Example.com ','sal','hash');
   for(const f of files.filter(f=>f>='0007'))run(f);assert.deepEqual({...sql.prepare('SELECT owner_id,email,role,disabled FROM salon_users').get()},{owner_id:owner,email:'hanne@example.com',role:'admin',disabled:0});});
+
+test('sessão dura 30 dias e renova com o uso (atalho na tela inicial não pede login de novo)',async()=>{
+  const db=database(),response=await handleAuth(req('setup',withCode),db,env),cookie=response.headers.get('set-cookie');
+  assert.match(cookie,/Max-Age=2592000/);
+  const request=new Request(origin,{headers:{cookie}}),day=86400000;
+  // Recém-criada: não reescreve o cookie a cada página.
+  assert.equal(await renewSession(request,db),'');
+  // Usada depois de 20 dias: ganha mais 30 dias a partir de agora.
+  db.sql.prepare('UPDATE salon_sessions SET expires_at=?').run(Date.now()+10*day);
+  const renewed=await renewSession(request,db);
+  assert.match(renewed,/^__Host-hanne-session=[a-f0-9]{64}; Path=\/; HttpOnly; Secure; SameSite=Strict; Max-Age=2592000$/);
+  const expires=db.sql.prepare('SELECT expires_at FROM salon_sessions').get().expires_at;
+  assert.ok(expires>Date.now()+29*day&&expires<=Date.now()+30*day);
+  assert.equal(await salonIdentity(request,db),owner);
+  // Vencida ou sem cookie: nada a renovar.
+  db.sql.prepare('UPDATE salon_sessions SET expires_at=1').run();
+  assert.equal(await renewSession(request,db),'');
+  assert.equal(await renewSession(new Request(origin),db),'');
+});
+
+test('tela de login leva direto ao sistema quem já entrou (atalho salvo em /login)',async()=>{
+  const db=database(),cookie=(await handleAuth(req('setup',withCode),db,env)).headers.get('set-cookie').split(';')[0];
+  const open=(path,withCookie=true)=>loginRedirect(new Request(origin+path,{headers:withCookie?{cookie}:{}}),db);
+  assert.equal(await open('/login'),origin+'/');
+  // Sem sessão, ou com link de acesso/troca de e-mail, a tela abre normalmente.
+  assert.equal(await open('/login',false),null);
+  assert.equal(await open('/login?acesso=abc'),null);
+  assert.equal(await open('/login?email=abc'),null);
+  // Sessão vencida ou encerrada ao sair: pede login.
+  db.sql.prepare('UPDATE salon_sessions SET expires_at=1').run();
+  assert.equal(await open('/login'),null);
+});

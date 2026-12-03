@@ -11,35 +11,35 @@
 
 /* ---------- 1. Vidro ---------- */
 :root {
-  --bg: #efedf5;
+  --bg: #f4eced;
   --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .6));
   --glass-edge: rgba(255, 255, 255, .9);
-  --glass-ring: 0 0 0 1px rgba(70, 50, 120, .07);
+  --glass-ring: 0 0 0 1px rgba(101, 46, 50, .07);
   --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 1);
-  --glass-drop: 0 1px 2px rgba(40, 25, 80, .04), 0 12px 32px -18px rgba(60, 35, 120, .22);
+  --glass-drop: 0 1px 2px rgba(63, 22, 26, .04), 0 12px 32px -18px rgba(94, 31, 36, .22);
   --glass-blur: blur(20px) saturate(180%);
   --glass-tint: rgba(255, 255, 255, .55);
-  --glass-tint-edge: rgba(70, 50, 120, .07);
-  --aura-1: rgba(140, 92, 230, .30);
+  --glass-tint-edge: rgba(101, 46, 50, .07);
+  --aura-1: rgba(218, 63, 76, .30);
   --aura-2: rgba(236, 120, 160, .18);
   --aura-3: rgba(90, 140, 240, .12);
-  --aura-4: rgba(170, 120, 240, .20);
+  --aura-4: rgba(232, 104, 115, .20);
 
   /* Conversas */
   --msg-in-bg: #ffffff;
   --msg-in-ink: var(--ink);
-  --msg-in-edge: rgba(70, 50, 120, .08);
-  --msg-out-bg: #6e43b3;
+  --msg-in-edge: rgba(101, 46, 50, .08);
+  --msg-out-bg: #983e46;
   --msg-out-ink: #ffffff;
   --msg-out-meta: rgba(255, 255, 255, .78);
   --msg-note-bg: #fff6dc;
   --msg-note-edge: #f0dfa8;
   --msg-note-ink: #4d3b12;
-  --chat-bg: #f4f2f8;
+  --chat-bg: #f7f2f2;
 }
 :root[data-theme="dark"] {
-  --bg: #0e0d12;
-  --glass-bg: linear-gradient(180deg, rgba(34, 30, 46, .72), rgba(22, 20, 30, .66));
+  --bg: #110d0d;
+  --glass-bg: linear-gradient(180deg, rgba(43, 29, 30, .72), rgba(28, 19, 20, .66));
   --glass-edge: rgba(255, 255, 255, .08);
   --glass-ring: 0 0 0 1px rgba(0, 0, 0, .25);
   --glass-shine: inset 0 1px 0 rgba(255, 255, 255, .07);
@@ -47,16 +47,16 @@
   --glass-tint: rgba(255, 255, 255, .04);
   --glass-tint-edge: rgba(255, 255, 255, .07);
 
-  --msg-in-bg: #24202e;
+  --msg-in-bg: #2b1f20;
   --msg-in-ink: var(--ink);
   --msg-in-edge: rgba(255, 255, 255, .06);
-  --msg-out-bg: #6a45b8;
+  --msg-out-bg: #993f46;
   --msg-out-ink: #ffffff;
   --msg-out-meta: rgba(255, 255, 255, .72);
   --msg-note-bg: #3a3120;
   --msg-note-edge: #574a2c;
   --msg-note-ink: #f3e6c4;
-  --chat-bg: #121017;
+  --chat-bg: #161010;
 }
 
 html .sidebar, html .topbar, html .mobile-bottom-nav, html .stat, html .attention-card, html .chart-card, html .dataset-banner,
@@ -67,17 +67,17 @@ html .card, html .more-metrics, html .stat-link, html .login {
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
 }
-html .sidebar { box-shadow: var(--glass-shine), 1px 0 0 rgba(70, 50, 120, .06); }
-html .topbar { box-shadow: 0 1px 0 rgba(70, 50, 120, .06); }
+html .sidebar { box-shadow: var(--glass-shine), 1px 0 0 rgba(101, 46, 50, .06); }
+html .topbar { box-shadow: 0 1px 0 rgba(101, 46, 50, .06); }
 :root[data-theme="dark"] .sidebar { box-shadow: 1px 0 0 rgba(255, 255, 255, .05); }
 :root[data-theme="dark"] .topbar { box-shadow: 0 1px 0 rgba(255, 255, 255, .05); }
-html .mobile-bottom-nav { border-width: 1px 0 0; box-shadow: 0 -1px 0 rgba(70, 50, 120, .06), 0 -10px 30px -20px rgba(60, 35, 120, .25); }
+html .mobile-bottom-nav { border-width: 1px 0 0; box-shadow: 0 -1px 0 rgba(101, 46, 50, .06), 0 -10px 30px -20px rgba(94, 31, 36, .25); }
 /* Cartões dentro de cartões não ganham uma segunda sombra. */
 html .card .card { box-shadow: none; }
 /* Destaques clicáveis respondem ao toque/mouse com leve elevação. */
 html .attention-card, html .stat-link { transition: transform .18s ease, box-shadow .18s ease; }
 @media (hover: hover) {
-  html .attention-card:hover, html .stat-link:hover { transform: translateY(-1px); box-shadow: var(--glass-shine), var(--glass-ring), 0 18px 36px -20px rgba(60, 35, 120, .35); }
+  html .attention-card:hover, html .stat-link:hover { transform: translateY(-1px); box-shadow: var(--glass-shine), var(--glass-ring), 0 18px 36px -20px rgba(94, 31, 36, .35); }
 }
 
 /* ---------- 2. Telas mais limpas ---------- */
@@ -103,7 +103,7 @@ html .segmented button { flex-shrink: 0; white-space: nowrap; }
 /* Seletor WhatsApp / Notas internas como abas, não como dois botões grandes. */
 html .wa-view-switch { display: inline-flex; gap: 3px; padding: 4px; margin: 0 0 18px; border-radius: 12px; background: var(--glass-tint); border: 1px solid var(--glass-tint-edge); }
 html .wa-view-switch .btn { min-height: 34px; padding: 7px 16px; font-size: 13px; border-radius: 9px; border: 0; box-shadow: none; background: transparent; color: var(--muted); }
-html .wa-view-switch .btn[aria-pressed="true"] { background: var(--surface-solid); color: var(--accent-dark); font-weight: 650; box-shadow: 0 1px 3px rgba(30, 20, 60, .12); }
+html .wa-view-switch .btn[aria-pressed="true"] { background: var(--surface-solid); color: var(--accent-dark); font-weight: 650; box-shadow: 0 1px 3px rgba(48, 18, 20, .12); }
 :root[data-theme="dark"] .wa-view-switch .btn[aria-pressed="true"] { background: rgba(255, 255, 255, .09); color: var(--ink); }
 html .wa-view-switch .btn:disabled { opacity: .55; }
 html .gentle-note { opacity: .7; }
@@ -155,7 +155,7 @@ html .wa-message {
   border-radius: 16px 16px 16px 4px;
   background: var(--msg-in-bg);
   color: var(--msg-in-ink);
-  box-shadow: 0 1px 1px rgba(30, 20, 60, .05);
+  box-shadow: 0 1px 1px rgba(48, 18, 20, .05);
   margin-top: 6px;
 }
 html .wa-message.out {
@@ -216,7 +216,7 @@ html .bubble {
   border: 1px solid var(--msg-in-edge);
   color: var(--msg-in-ink);
   align-self: flex-start;
-  box-shadow: 0 1px 1px rgba(30, 20, 60, .05);
+  box-shadow: 0 1px 1px rgba(48, 18, 20, .05);
 }
 html .bubble.note {
   align-self: flex-end;

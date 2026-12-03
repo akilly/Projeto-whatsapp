@@ -19,6 +19,7 @@ O que cada arquivo versionado faz. Cada módulo também tem um comentário de ca
 | Arquivo | Papel |
 |---|---|
 | `lib/state-handler.mjs` | Persistência do estado no D1 com revisão otimista, auditoria, base de demonstração isolada e exclusão por plano confirmado |
+| `lib/owner-replies.mjs` | Textos iniciais dos atalhos "/" da titular (PIX, nome, endereço, preços). Só no servidor; entregues apenas à conta titular, na base real |
 | `lib/salon-auth.mjs` | Contas dos salões (titular + convidados): PBKDF2, sessões opacas, limite de tentativas, links por e-mail (primeiro acesso, nova senha, convite, troca de e-mail), confirmação de senha para exclusões |
 | `lib/ai.mjs` | IA (Workers AI): prompts, validação das respostas, limite diário e rota |
 | `lib/automation.mjs` | Regras da automação: configuração padrão, saudação pura, `{nome}` e quando enviar boas-vindas / estou ocupada |
@@ -34,8 +35,9 @@ O que cada arquivo versionado faz. Cada módulo também tem um comentário de ca
 
 | Arquivo | Papel |
 |---|---|
-| `app.js` | Aplicativo: estado, páginas (Visão geral, Atendimentos, Orçamentos, Tarefas, Estoque, Serviços, Configurações), formulários, eventos `data-action`/`data-form`, gravação em fila, exclusão confirmada |
-| `domain.js` | Regras compartilhadas com o servidor: estado vazio (`schema 3`), contatos e origens, livro de estoque (`stockOf`, `stockEntry`, `recost`), `validateState` |
+| `app.js` | Aplicativo: estado, páginas (Visão geral, Atendimentos, Tarefas, Lista de compras, Configurações), formulários, eventos `data-action`/`data-form`, gravação em fila, exclusão confirmada |
+| `domain.js` | Regras compartilhadas com o servidor: estado vazio (`schema 4`), migração do `schema 3` (`migrateState`), contatos e origens, `validateState` |
+| `quick-replies.js` | Atalhos de mensagem: validação, busca após "/" e a lista que coloca o texto na caixa de resposta (sem enviar). Os textos iniciais vêm do servidor |
 | `deletion.js` | Bloqueios, plano de exclusão em cascata e desvinculação |
 | `core.js` | Data de Brasília, soma de dias e células CSV |
 | `navigation.js` | URLs internas (`#page=…`) e paginação |
@@ -83,7 +85,8 @@ O que cada arquivo versionado faz. Cada módulo também tem um comentário de ca
 
 | Arquivo | Cobre |
 |---|---|
-| `domain.test.mjs` | Contatos, orçamentos, tarefas, entradas/saídas, custo médio e recálculo |
+| `domain.test.mjs` | Contatos, tarefas, lista de compras e migração do formato antigo |
+| `quick-replies.test.mjs` | Atalhos: textos da Aline só na conta titular e fora do código público, barra só no começo da palavra, busca, substituição e validação |
 | `deletion.test.mjs` | Bloqueios, cascata, desvinculação e plano sem efeitos colaterais |
 | `examples.test.mjs`, `core.test.mjs`, `navigation.test.mjs` | Demonstração, utilitários e destinos internos |
 | `persistence.test.mjs`, `salon-auth.test.mjs` | API, isolamento de contas, login, sessões e exclusão com senha (SQLite real) |

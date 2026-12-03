@@ -41,15 +41,15 @@ body = body.replace(lead.group(0), '', 1) if lead else body
 nav = ''.join(f'<a href="#{i}">{t}</a>' for i, t in toc)
 html = f'''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manual · Hanne</title><meta name="description" content="Manual completo do Hanne: atendimentos pelo WhatsApp, automação, orçamentos, tarefas e estoque.">
+<title>Manual · Hanne</title><meta name="description" content="Manual completo do Hanne: atendimentos pelo WhatsApp, automação, tarefas e lista de compras.">
 <link rel="icon" href="/favicon.svg">
 <style>
-:root{{--bg:#f6f4fb;--card:#fff;--ink:#1d1830;--muted:#625b78;--line:#e4dff0;--accent:#6d4cc2;--accent-soft:#efe9fb;--tip:#e8f6ef;--tipc:#14684a;--warn:#fff3e0;--warnc:#8a4b00;--sum:#efe9fb;--code:#f0ecf8}}
-@media(prefers-color-scheme:dark){{:root{{--bg:#0f0d17;--card:#171424;--ink:#f1eefb;--muted:#a9a2c2;--line:#2a2540;--accent:#a68cf2;--accent-soft:#251f3b;--tip:#10261e;--tipc:#7fe0b6;--warn:#2b2113;--warnc:#f4cf8a;--sum:#251f3b;--code:#211c33}}}}
+:root{{--bg:#f6f4fb;--card:#fff;--ink:#2a1618;--muted:#72595b;--line:#eededf;--accent:#a83f48;--accent-soft:#fae7e9;--tip:#e8f6ef;--tipc:#14684a;--warn:#fff3e0;--warnc:#8a4b00;--sum:#fae7e9;--code:#f7ebec}}
+@media(prefers-color-scheme:dark){{:root{{--bg:#150c0d;--card:#201314;--ink:#faedee;--muted:#be9fa1;--line:#392324;--accent:#eb7a84;--accent-soft:#341d1f;--tip:#10261e;--tipc:#7fe0b6;--warn:#2b2113;--warnc:#f4cf8a;--sum:#341d1f;--code:#2d1a1c}}}}
 *{{box-sizing:border-box}}html{{scroll-behavior:smooth;scroll-padding-top:84px}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}}
 header.top{{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,4vw,40px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}}
-.logo{{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#8a63e6,#5b3fb0);color:#fff;font:italic 700 20px Georgia,serif}}
+.logo{{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#da4753,#8e383f);color:#fff;font:italic 700 20px Georgia,serif}}
 .brand{{font-weight:700;letter-spacing:-.01em}}.brand small{{display:block;font-weight:500;color:var(--muted);font-size:12px;line-height:1.1}}
 header.top a.back{{margin-left:auto;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}}
 .hero{{padding:clamp(28px,6vw,64px) clamp(16px,4vw,40px) 12px;max-width:1120px;margin:0 auto}}

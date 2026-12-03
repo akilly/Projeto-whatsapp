@@ -51,3 +51,12 @@ test('exclusão exige a senha da conta, conferida no servidor e com limite de te
     for (let i = 0; i < 11; i++) await handleStateRequest(call({ ...input, revision: 1, password: 'errada-errada-123' }), db);
     assert.equal((await handleStateRequest(call({ ...input, revision: 1, password: PASSWORD }), db)).status, 429);
 });
+test('atalhos iniciais da Aline só vão para a conta titular na base real', async () => {
+    const db = database(); await owner(db);
+    db.sqlite.prepare("INSERT INTO salon_users (owner_id,email,salt,password_hash,role) VALUES ('convidado','convidado@teste.com','sal','x','member')").run();
+    const get = async (user, example = false) => (await (await handleStateRequest(new Request('https://hanne.test/api/state' + (example ? '?dataset=example' : ''), { headers: { 'oai-authenticated-user-id': user } }), db)).json()).quickReplyDefaults;
+    assert.deepEqual((await get('owner')).map(r => r.key), ['avaliacao', 'sinal', 'agendado', 'valores', 'boasvindas']);
+    assert.deepEqual(await get('convidado'), [], 'salão convidado');
+    assert.deepEqual(await get('desconhecido'), []);
+    assert.deepEqual(await get('owner', true), [], 'demonstração');
+});

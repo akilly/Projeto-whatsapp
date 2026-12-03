@@ -135,6 +135,9 @@ let aiBusy = '';
 let aiStatus = null, accountEmail = '', accountRole = '', emailDelivery = false;
 // Salões cadastrados e convites pendentes (só a titular recebe esta lista do servidor).
 let salons = null;
+/** Atalhos iniciais desta conta, enviados pelo servidor (vazio fora da conta titular). */
+let replyDefaults = [];
+const replies = (settings = state.settings) => quickRepliesOf(settings, replyDefaults);
 /** Carrega, sem travar a tela, o estado da IA, a conta e (para a titular) os salões. Usados em Configurações. */
 async function loadAccountInfo() {
     try { const r = await fetch('/api/auth/status', { cache: 'no-store' }); if (r.ok) { const info = await r.json(); accountEmail = info.email || ''; accountRole = info.role || ''; emailDelivery = !!info.emailEnabled; } } catch { /* opcional */ }
@@ -434,6 +437,16 @@ function shoppingForm(id) {
 function settingsPage() {
     return `${heading('Configurações', 'Aparência, conta, salões e conexões.')}<div class="toolbar">${btn('Exportar dados', 'export-modal', 'download', 'secondary')}${btn('Cópia completa JSON', 'backup', 'download', 'secondary')}${dataset === 'real' && baseIsEmpty() ? btn('Restaurar cópia JSON', 'v14-restore', 'upload', 'secondary') : ''}</div><section class="card appearance-card"><div><span class="eyebrow">Deixe confortável para você</span><h2>Aparência</h2><p>Escolha entre claro e escuro suave. Sua escolha fica salva neste dispositivo.</p></div>${themeControl()}</section><div class="settings-grid"><section class="card settings-card"><h2>Seu ateliê</h2><form novalidate data-form="settings"><div class="form-grid">${field('Como prefere ser chamada?', 'name', state.settings.name, 'text', 'required maxlength="50"', true)}${field('Prazo de resposta de referência (min)', 'responseMinutes', state.settings.responseMinutes ?? 60, 'number', 'required min="5" max="1440"', true)}<div id="settings-error" role="alert" class="full small" style="color:var(--red)"></div><div class="full"><button type="submit" class="btn primary">Salvar</button></div></div></form></section>${quickRepliesSection()}<section class="card settings-card" id="conta"><h2>Sua conta</h2><div class="setting-row account-row"><div><strong>${esc(accountEmail || 'Sua conta')}</strong><p>${accountRole === 'admin' ? 'Titular. ' : ''}Entrada com e-mail e senha. Trocar a senha encerra o acesso nos outros aparelhos.</p></div><div class="row wrap gap8">${btn('Trocar e-mail', 'change-email', 'edit', 'secondary sm')}${btn('Trocar senha', 'change-password', 'lock', 'secondary sm')}<a class="btn secondary sm" href="/login" data-salon-logout>${icon('arrow')}Sair da conta</a></div></div></section>${salonsSection()}<section class="card settings-card full" id="whatsapp"><h2>WhatsApp</h2><p class="small muted">O número do ateliê fica ligado por um conector que funciona 24 horas. Aqui você conecta, lê o QR Code, reconecta e troca de número.</p><div id="whatsapp-connection-root"></div></section><section class="card settings-card"><h2>Conexões e acesso</h2><div class="setting-row"><div><strong>Dados persistentes</strong><p>Registros vinculados à conta autenticada, com conferência de versão para alterações simultâneas.</p></div>${pill(syncStatus === 'saved' ? 'Sincronizado' : 'Conferir', syncStatus === 'saved' ? 'green' : 'orange')}</div><div class="setting-row"><div><strong>Inteligência artificial</strong><p>${aiStatus?.enabled ? `Classificação automática das conversas do WhatsApp, resumo e sugestão de resposta (Workers AI). Hoje: ${aiStatus.usage?.classify || 0} classificações, ${(aiStatus.usage?.summary || 0) + (aiStatus.usage?.reply || 0)} resumos/respostas. A IA só sugere; nada é enviado sem você.` : 'Classificação, resumo e sugestão de resposta com o Workers AI (gratuito até a cota diária). No computador, ligue com CONFIGURAR-IA.cmd; na nuvem, já vem ativa.'}</p></div>${pill(aiStatus?.enabled ? 'Ativa' : aiStatus ? 'Desligada' : 'Verificando', aiStatus?.enabled ? 'green' : 'gray')}</div></section><section class="card settings-card full"><h2>Histórico de ações confirmadas</h2><p class="small muted">As alterações salvas ficam registradas no servidor. Última sincronização: ${lastSavedAt ? new Date(lastSavedAt).toLocaleString('pt-BR') : 'nenhuma alteração ainda'}.</p>${state.audit.slice(0, 8).map(a => `<div class="audit-row">${esc(a.action)}<time>${new Date(a.at).toLocaleString('pt-BR')} · ${esc(a.by)}</time></div>`).join('') || empty('O histórico começa com sua primeira alteração.')}${state.audit.length ? btn('Histórico completo', 'audit', 'arrow', 'text') : ''}</section></div>`;
 }
+/* ---------- Atalhos de mensagem (Configurações) ---------- */
+function quickRepliesSection() {
+    const list = replies(), custom = Array.isArray(state.settings.quickReplies);
+    return `<section class="card settings-card full" id="atalhos"><header class="card-head"><div><h2>Atalhos de mensagem</h2><p class="sub">Na caixa de resposta da conversa, digite <kbd>/</kbd> e escolha. A mensagem entra na caixa para você conferir e completar; nada é enviado sozinho.</p></div><div class="row wrap gap8">${custom && replyDefaults.length ? btn('Restaurar mensagens iniciais', 'restore-quick-replies', 'undo', 'text sm') : ''}${btn('Novo atalho', 'new-quick-reply', 'plus', 'secondary sm')}</div></header>${list.map(r => `<div class="setting-row quick-reply-row"><div class="grow"><strong>/${esc(r.key)} · ${esc(r.title)}</strong><p>${esc(r.text.replace(/\s+/g, ' ').slice(0, 140))}${r.text.length > 140 ? '…' : ''}</p></div><div class="row gap8">${iconBtn('edit', 'edit-quick-reply', 'Editar atalho /' + r.key, `data-id="${esc(r.id)}"`)}${iconBtn('trash', 'remove-quick-reply', 'Excluir atalho /' + r.key, `data-id="${esc(r.id)}"`)}</div></div>`).join('') || empty('Nenhum atalho.', 'Crie um atalho ou restaure as mensagens iniciais.', 'chat')}</section>`;
+}
+function quickReplyForm(id) {
+    const r = replies().find(r => r.id === id);
+    openForm(r ? 'Editar atalho' : 'Novo atalho', 'quick-reply', field('Nome', 'title', r?.title || '', 'text', 'required maxlength="60" placeholder="Ex.: Pós-procedimento"', true) + field('Atalho (o que vem depois da barra)', 'key', r?.key || '', 'text', 'maxlength="20" pattern="[a-z0-9\\-]*" placeholder="Ex.: pos (vazio = criado a partir do nome)" autocapitalize="off" autocomplete="off"', true) + textfield('Mensagem', 'text', r?.text || '', 'required maxlength="4000" rows="12"'), 'Salvar atalho', id, true);
+}
+
 function renderPage() { return ({ dashboard, conversations: conversationsPage, tasks: tasksPage, shopping: shoppingPage, automation: () => automationPanel.page(), settings: settingsPage }[ui.page] || dashboard)(); }
 function help() {
     modal('Uma rotina mais simples', `<div class="dialog-body skeleton-help"><p class="notice">Os registros pertencem à sua conta. Confira o indicador de sincronização antes de sair.</p><div class="help-list section-gap"><div><strong>1. Conecte o WhatsApp</strong>Em Atendimentos → WhatsApp, instale o conector no computador do ateliê e leia o QR Code. Para deixar um registro só para você, use Nota interna dentro da conversa.</div><div><strong>2. Responda com calma</strong>A IA classifica, resume e sugere respostas. Você revisa e envia.</div><div><strong>3. Transforme em tarefa</strong>Na conversa, toque em Criar tarefa: o contato e o vínculo com a conversa já vêm preenchidos.</div><div><strong>4. Anote as compras</strong>Na Lista de compras, escreva o que falta e marque quando comprar.</div></div><p class="notice section-gap">Cada tela traz “Como usar esta tela”, com explicações sobre suas ações.</p></div>`, '<a class="btn primary" href="/manual" target="_blank" rel="noopener">Abrir o manual completo</a>');
@@ -747,9 +760,11 @@ document.addEventListener('click', async e => {
     if (a === 'review-draft') reviewDraft(id);
     if (a === 'new-quick-reply') quickReplyForm();
     if (a === 'edit-quick-reply') quickReplyForm(id);
-    if (a === 'remove-quick-reply') { const r = quickRepliesOf(state.settings).find(r => r.id === id); if (r) modal('Excluir atalho?', `<div class="dialog-body"><p>O atalho <strong>/${esc(r.key)} · ${esc(r.title)}</strong> deixa de aparecer na lista. As mensagens já enviadas não mudam.</p></div>`, btn('Cancelar', 'close-modal', '', 'secondary') + btn('Excluir atalho', 'confirm-remove-quick-reply', 'trash', 'danger', `data-id="${esc(r.id)}"`)); }
-    if (a === 'confirm-remove-quick-reply') { const list = quickRepliesOf(state.settings), r = list.find(r => r.id === id); if (!r) return; state.settings = { ...state.settings, quickReplies: list.filter(x => x.id !== id) }; audit('Atalho de mensagem excluído: /' + r.key); closeModal(true); persist('Atalho excluído.'); render(); }
-    if (a === 'restore-quick-replies') { const settings = { ...state.settings }; delete settings.quickReplies; state.settings = settings; audit('Atalhos de mensagem restaurados'); persist('Mensagens iniciais restauradas.'); render(); }
+    if (a === 'remove-quick-reply') { const r = replies().find(r => r.id === id); if (r) modal('Excluir atalho?', `<div class="dialog-body"><p>O atalho <strong>/${esc(r.key)} · ${esc(r.title)}</strong> deixa de aparecer na lista. As mensagens já enviadas não mudam.</p></div>`, btn('Cancelar', 'close-modal', '', 'secondary') + btn('Excluir atalho', 'confirm-remove-quick-reply', 'trash', 'danger', `data-id="${esc(r.id)}"`)); }
+    if (a === 'confirm-remove-quick-reply') { const list = replies(), r = list.find(r => r.id === id); if (!r) return; state.settings = { ...state.settings, quickReplies: list.filter(x => x.id !== id) }; audit('Atalho de mensagem excluído: /' + r.key); closeModal(true); persist('Atalho excluído.'); render(); }
+    // Restaurar apaga as edições e os atalhos criados: pede confirmação, como excluir.
+    if (a === 'restore-quick-replies') modal('Restaurar mensagens iniciais?', `<div class="dialog-body"><p>Os ${replyDefaults.length} atalhos iniciais voltam com os textos originais. <strong>Os textos que você editou e os atalhos que criou serão apagados.</strong></p><p class="small muted">As mensagens já enviadas não mudam.</p></div>`, btn('Cancelar', 'close-modal', '', 'secondary') + btn('Restaurar', 'confirm-restore-quick-replies', 'undo', 'danger'));
+    if (a === 'confirm-restore-quick-replies') { const settings = { ...state.settings }; delete settings.quickReplies; state.settings = settings; audit('Atalhos de mensagem restaurados'); closeModal(true); persist('Mensagens iniciais restauradas.'); render(); }
     if (a === 'toggle-shopping') { const x = state.shopping.find(x => x.id === id); if (!x) return; x.done = !x.done; audit(`${x.done ? 'Item comprado' : 'Item voltou para a lista'}: ${x.name}`); persist(x.done ? 'Marcado como comprado.' : 'Item de volta à lista.'); render(); }
     if (a === 'edit-shopping') { closeModal(true); shoppingForm(id); }
     if (a === 'remove-shopping') { const x = state.shopping.find(x => x.id === id); if (!x) return; state.shopping = state.shopping.filter(y => y.id !== id); audit('Item tirado da lista: ' + x.name); persist('Item tirado da lista.'); render(); }
@@ -806,7 +821,7 @@ document.addEventListener('submit', async e => {
             message = ok ? 'Texto copiado. O envio é manual.' : 'Rascunho salvo. Selecione e copie o texto manualmente.';
         }
         if (kind === 'quick-reply') {
-            const list = structuredClone(quickRepliesOf(next.settings)), title = val('title'), text = String(fd.get('text') ?? '').trim();
+            const list = structuredClone(replies(next.settings)), title = val('title'), text = String(fd.get('text') ?? '').trim();
             const key = toKey(val('key') || title);
             if (!key) throw Error('Escreva um atalho com letras ou números.');
             if (list.some(r => r.key === key && r.id !== id)) throw Error(`Já existe o atalho /${key}. Escolha outro.`);
@@ -915,6 +930,7 @@ async function bootstrap() {
         if (!r.ok)
             throw Error(d.error || 'Falha ao carregar.');
         state = migrateState(d.state);
+        replyDefaults = Array.isArray(d.quickReplyDefaults) ? d.quickReplyDefaults : [];
         revision = d.revision;
         confirmedState = structuredClone(state);
         lastSavedAt = d.updatedAt;
@@ -1027,7 +1043,7 @@ document.addEventListener('click', e => {
     location.search = '?dados=' + (selected === 'real' ? 'reais' : 'exemplo');
 });
 // "/" na caixa de resposta abre as mensagens prontas; escolher só coloca o texto na caixa.
-attachQuickReplies(() => quickRepliesOf(state.settings));
+attachQuickReplies(() => replies());
 document.addEventListener('quick-reply-too-long', () => toast('A mensagem pronta não cabe junto com o que já está escrito. Apague parte do texto e tente de novo.'));
 bootstrap();
 void loadAccountInfo();

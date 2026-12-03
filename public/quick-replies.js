@@ -1,7 +1,8 @@
 /**
  * Atalhos de mensagem: ao digitar "/" na caixa de resposta aparece a lista de mensagens prontas;
  * escolher uma só COLOCA o texto na caixa (nunca envia). A pessoa confere, completa e envia.
- * Os textos ficam em settings.quickReplies e são editados em Configurações; contas antigas usam os padrões.
+ * Os textos ficam em settings.quickReplies e são editados em Configurações. Enquanto a conta nunca editou,
+ * vale a lista inicial que o servidor manda (lib/owner-replies.mjs: só a conta titular tem textos; as outras começam vazias).
  * Funções puras (testadas em tests/quick-replies.test.mjs) + attachQuickReplies para o navegador.
  */
 
@@ -9,90 +10,11 @@ export const QUICK_REPLY_LIMIT = 50;
 export const QUICK_REPLY_TEXT_MAX = 4000;
 const KEY = /^[a-z0-9-]{1,20}$/;
 
-/** Mensagens iniciais do ateliê (fornecidas pela titular). */
-export const DEFAULT_REPLIES = [
-    { id: 'qr-avaliacao', key: 'avaliacao', title: 'Avaliação capilar online', text: `Avaliação Capilar Online ✨
-Para sua segurança e um resultado impecável, responda essas perguntinhas:
-
-
-1️⃣ Cor e Tom: Você possui alguma coloração ou tonalizante? Se sim, qual cor e quando foi a última aplicação?
-
-2️⃣ Químicas de Alisamento: Já fez progressiva, selagem ou botox? Sabe me dizer se a base era formol ou ácida? (Aproximadamente quanto tempo faz a última vez?)
-
-3️⃣ Descoloração: Possui mechas ou algum tipo de descoloração nos fios?
-
-4️⃣ Volume: Você considera que tem pouco, muito ou uma quantidade normal de cabelo?
-
-5️⃣ Foto Real: Por favor, me envie uma foto atual do seu cabelo (de costas e na luz natural, se possível) para eu analisar o comprimento e densidade. 📸` },
-    { id: 'qr-sinal', key: 'sinal', title: 'Sinal e PIX', text: `Perfeito! Já pré -reservei esse horário aqui para você. 🖤
-Para garantir a sua vaga na agenda, trabalhamos com um sinal de R$ 70,00, que depois é descontado do valor total do seu procedimento no dia.
-
-🔑 Chave PIX: 41995683624
-
-👤 Nome: Aline Schmidt de Camargo
-
-_Apenas um detalhe: se precisar cancelar ou remarcar, nos avise com pelo menos 48h de antecedência para não perder o sinal, combinado?_
-
-Assim que fizer o PIX, me manda o comprovante aqui! ✂️✨` },
-    { id: 'qr-agendado', key: 'agendado', title: 'Agendamento confirmado', text: `Uhul! Tudo certo e agendado! ✂️🌈
-
-Anota aí para não esquecer:
-
-🗓️ Data:
-⏰ Horário:
-📍 Local: Youfree — Alameda Cabral, 423 - Centro
-
-🚗 *Estacionamento Conveniado:*
-
-Temos parceria com o estacionamento na Alameda Cabral, 349.
-
-* *Valor:* R$ 15,00 por até 3 horas.
-
-* *Período:* R$ 18,00.
-
-* ⚠️ Importante: Lembre-se de pedir o carimbo na nossa recepção para garantir esse valor especial!
-
-Dica das Gurias: Venha com o cabelo lavado de no máximo 48h e seco. Ah, traga também uma blusa ou camiseta reserva! Acidentes acontecem e assim garantimos que você saia com o look impecável. Mal podemos esperar para te atender! Até lá! 🖤
-
-(Caso precise desmarcar ou atrasar, nos avise com pelo menos 48h de antecedência, por favor!)` },
-    { id: 'qr-valores', key: 'valores', title: 'Valores de corte', text: `💇🏻‍♀️ Seguem os valores de corte:
-
-* *Corte Manutenção (Pontas):* R$ 130,00
-
-* *Corte Mudança (Design/Camadas):* R$ 160,00
-
-* *Corte Cacheado (Especializado):* R$ 180,00
-_(Incluso lavagem e finalização nas três opções! )_
-
-💆🏻‍♀️*Combos de Corte + Tratamento:*
-
-* *Combo Red Iron + Ozonioterapia:* R$ 350,00
-_(Inclui: Corte + Shampoo de tratamento + Nutrição ou Hidratação + Acidificação Red Iron + Ozonioterapia)_
-
-* *Combo Ritual Kérastase:* R$ 395,00
-_(Inclui: Corte + Tratamento de Luxo Kérastase personalizado)_
-
-💵 *Pagamento:* Valores válidos para Pix ou dinheiro. No cartão de crédito, há o acréscimo da taxa da maquininha.
-
-Qual das opções você prefere agendar?` },
-    { id: 'qr-boasvindas', key: 'boasvindas', title: 'Boas-vindas (estamos atendendo)', text: `Olá! Que bom ter você por aqui! 🖤
-
-Aqui é a Hanne e a Aline! Somos cabeleireiras alternativas. No momento estamos atendendo, mas já queremos adiantar o seu contato.
-
-
-Por favor, nos envie:
-
-* *Seu nome:*
-
-* *Serviço desejado:*
-
-* *Foto de inspiração do seu objetivo*
-
-Assim que liberarmos as mãos, já te respondemos! ✨✂️` }
-];
-
-/** Lista em uso: a salva nas configurações ou, se nunca foi salva, a padrão. */
-export const quickRepliesOf = settings => Array.isArray(settings?.quickReplies) ? settings.quickReplies : DEFAULT_REPLIES;
+/**
+ * Lista em uso: a salva nas configurações ou, se nunca foi salva, as mensagens iniciais da conta.
+ * As iniciais vêm do servidor (só a conta titular tem textos próprios; as outras começam vazias).
+ */
+export const quickRepliesOf = (settings, defaults = []) => Array.isArray(settings?.quickReplies) ? settings.quickReplies : defaults;
 
 /** Transforma um título em atalho válido: minúsculas, sem acento, só letras, números e hífen. */
 export function toKey(value) {
@@ -187,9 +109,10 @@ export function attachQuickReplies(getReplies) {
     document.addEventListener('input', event => {
         const area = event.target;
         if (!(area instanceof HTMLTextAreaElement) || !area.hasAttribute('data-quick-replies')) return;
-        const found = slashQuery(area.value, area.selectionStart);
-        if (!found) { if (state?.area === area) close(); return; }
-        const items = matchReplies(getReplies(), found.query);
+        const found = slashQuery(area.value, area.selectionStart), all = getReplies();
+        // Conta sem nenhum atalho: a barra é só uma barra.
+        if (!found || !all.length) { if (state?.area === area) close(); return; }
+        const items = matchReplies(all, found.query);
         state = { area, items, start: found.start, active: 0 };
         paint();
     });

@@ -7,7 +7,7 @@ Escopo: código do site (rotas, autenticação, API de estado, WhatsApp/conector
 | Área | Proteção |
 |---|---|
 | Senha | PBKDF2-SHA-256 (100.000 iterações, o máximo aceito pelo Web Crypto do Workers) com sal aleatório; comparação em tempo constante |
-| Sessão | Token aleatório de 256 bits; banco guarda só o SHA-256; cookie `__Host-` com `HttpOnly; Secure; SameSite=Strict`; 12 h; logout e redefinição revogam no servidor |
+| Sessão | Token aleatório de 256 bits; banco guarda só o SHA-256; cookie `__Host-` com `HttpOnly; Secure; SameSite=Strict`; 30 dias, renovados (no máximo uma vez por dia) ao abrir o sistema; sessão vencida nunca é revivida; logout e redefinição revogam no servidor |
 | Força bruta | Limite por IP no login, no código de configuração e na senha de exclusão (10 tentativas / 15 min) |
 | CSRF | `SameSite=Strict` e checagem de `Origin` em toda escrita (`/api/state`, `/api/auth`, `/api/whatsapp`) |
 | Identidade | Vem só da sessão; o cabeçalho interno é sobrescrito, então um valor enviado pelo navegador não vale |

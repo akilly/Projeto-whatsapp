@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manual · Hanne</title><meta name="description" content="Manual completo do Hanne: atendimentos pelo WhatsApp, automação, orçamentos, tarefas e estoque.">
+<title>Manual · Hanne</title><meta name="description" content="Manual completo do Hanne: atendimentos pelo WhatsApp, automação, tarefas e lista de compras.">
 <link rel="icon" href="/favicon.svg">
 <style>
-:root{--bg:#f6f4fb;--card:#fff;--ink:#1d1830;--muted:#625b78;--line:#e4dff0;--accent:#6d4cc2;--accent-soft:#efe9fb;--tip:#e8f6ef;--tipc:#14684a;--warn:#fff3e0;--warnc:#8a4b00;--sum:#efe9fb;--code:#f0ecf8}
-@media(prefers-color-scheme:dark){:root{--bg:#0f0d17;--card:#171424;--ink:#f1eefb;--muted:#a9a2c2;--line:#2a2540;--accent:#a68cf2;--accent-soft:#251f3b;--tip:#10261e;--tipc:#7fe0b6;--warn:#2b2113;--warnc:#f4cf8a;--sum:#251f3b;--code:#211c33}}
+:root{--bg:#f6f4fb;--card:#fff;--ink:#2a1618;--muted:#72595b;--line:#eededf;--accent:#a83f48;--accent-soft:#fae7e9;--tip:#e8f6ef;--tipc:#14684a;--warn:#fff3e0;--warnc:#8a4b00;--sum:#fae7e9;--code:#f7ebec}
+@media(prefers-color-scheme:dark){:root{--bg:#150c0d;--card:#201314;--ink:#faedee;--muted:#be9fa1;--line:#392324;--accent:#eb7a84;--accent-soft:#341d1f;--tip:#10261e;--tipc:#7fe0b6;--warn:#2b2113;--warnc:#f4cf8a;--sum:#341d1f;--code:#2d1a1c}}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,4vw,40px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#8a63e6,#5b3fb0);color:#fff;font:italic 700 20px Georgia,serif}
+.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#da4753,#8e383f);color:#fff;font:italic 700 20px Georgia,serif}
 .brand{font-weight:700;letter-spacing:-.01em}.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;line-height:1.1}
 header.top a.back{margin-left:auto;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .hero{padding:clamp(28px,6vw,64px) clamp(16px,4vw,40px) 12px;max-width:1120px;margin:0 auto}
@@ -37,8 +37,8 @@ footer{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 50px;color:
 @media print{header.top,nav.side{display:none}.wrap{display:block}body{background:#fff;color:#000}main h2{break-after:avoid}.tw{overflow:visible}}
 </style></head><body>
 <header class="top"><span class="logo" aria-hidden="true">h</span><span class="brand">hanne.<small>Manual</small></span><a class="back" href="/">← Voltar ao sistema</a></header>
-<section class="hero"><span class="kicker">Manual completo</span><h1>Seu ateliê, <em>em dia.</em></h1><p>Guia completo para o dia a dia do ateliê: atender pelo WhatsApp, responder sozinho o que se repete, montar orçamentos, lembrar tarefas e cuidar do estoque.</p></section>
-<div class="wrap"><nav class="side" aria-label="Seções do manual"><a href="#1-primeiros-passos">1. Primeiros passos</a><a href="#2-visao-geral">2. Visão geral</a><a href="#3-conectar-o-whatsapp">3. Conectar o WhatsApp</a><a href="#4-atendimentos">4. Atendimentos</a><a href="#5-automacao">5. Automação</a><a href="#6-orcamentos">6. Orçamentos</a><a href="#7-tarefas">7. Tarefas</a><a href="#8-estoque">8. Estoque</a><a href="#9-servicos">9. Serviços</a><a href="#10-configuracoes">10. Configurações</a><a href="#11-excluir-registros">11. Excluir registros</a><a href="#12-dicas-de-uso">12. Dicas de uso</a><a href="#13-problemas-comuns">13. Problemas comuns</a><a href="#14-glossario">14. Glossário</a></nav><main>
+<section class="hero"><span class="kicker">Manual completo</span><h1>Seu ateliê, <em>em dia.</em></h1><p>Guia completo para o dia a dia do ateliê: atender pelo WhatsApp, responder sozinho o que se repete, lembrar tarefas e anotar o que falta comprar.</p></section>
+<div class="wrap"><nav class="side" aria-label="Seções do manual"><a href="#1-primeiros-passos">1. Primeiros passos</a><a href="#2-visao-geral">2. Visão geral</a><a href="#3-conectar-o-whatsapp">3. Conectar o WhatsApp</a><a href="#4-atendimentos">4. Atendimentos</a><a href="#5-automacao">5. Automação</a><a href="#6-tarefas">6. Tarefas</a><a href="#7-lista-de-compras">7. Lista de compras</a><a href="#8-configuracoes">8. Configurações</a><a href="#9-excluir-registros">9. Excluir registros</a><a href="#10-dicas-de-uso">10. Dicas de uso</a><a href="#11-problemas-comuns">11. Problemas comuns</a><a href="#12-glossario">12. Glossário</a></nav><main>
 
 <aside class="callout sum">
 <p><strong>Em uma frase:</strong> o Hanne junta as conversas do seu WhatsApp, mostra o que cada cliente quer (com prioridade) e deixa tudo pronto para você responder, orçar e acompanhar. Nada é enviado à cliente sem você tocar em enviar, exceto as mensagens automáticas que você mesma ligar.</p>
@@ -48,6 +48,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 50px;color:
 <h2 id="1-primeiros-passos">1. Primeiros passos</h2>
 <h3 id="entrar">Entrar</h3>
 <p>Abra o endereço do ateliê no navegador, digite o <strong>e-mail</strong> e a <strong>senha</strong>. No primeiro acesso, use o link recebido por e-mail (ou o código de configuração) para criar sua senha. A senha precisa ter pelo menos 12 caracteres.</p>
+<p>O acesso fica salvo no aparelho por <strong>30 dias</strong>, e o prazo recomeça toda vez que você abre o sistema. Dá para criar um atalho na tela inicial do celular (no Chrome: menu ⋮ → <strong>Adicionar à tela inicial</strong>). Ele só pede a senha de novo se ficar 30 dias sem uso ou se você tocar em <strong>Sair da conta</strong>. Se o atalho abrir a tela de entrada, o sistema já leva você direto para dentro.</p>
 <h3 id="conhecer-a-tela">Conhecer a tela</h3>
 <div class="tw"><table>
 <thead>
@@ -59,11 +60,11 @@ footer{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 50px;color:
 <tbody>
 <tr>
 <td><strong>Menu lateral</strong> (no celular: barra de baixo e botão ☰)</td>
-<td>Visão geral, Atendimentos, Orçamentos, Tarefas, Estoque, Serviços, Automação, Configurações e Ajuda.</td>
+<td>Visão geral, Atendimentos, Tarefas, Lista de compras, Automação, Configurações e Ajuda.</td>
 </tr>
 <tr>
 <td><strong>Busca</strong> (topo, atalho <code>Ctrl + K</code> ou <code>⌘ K</code>)</td>
-<td>Encontra conversas, orçamentos, tarefas, serviços e produtos de uma vez.</td>
+<td>Encontra conversas, tarefas e itens da lista de compras de uma vez.</td>
 </tr>
 <tr>
 <td><strong>Claro / Escuro</strong> (topo)</td>
@@ -89,17 +90,17 @@ footer{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 50px;color:
 <p><strong>Dica:</strong> adicione o site à tela inicial do celular pelo menu do navegador para abrir com um toque.</p>
 </aside>
 <h3 id="salvamento">Salvamento</h3>
-<p>Orçamentos, tarefas, estoque e serviços são salvos no servidor quando você confirma. Se não conseguir salvar, o sistema avisa e mantém o que você digitou na tela para você tentar de novo; confira o indicador de sincronização antes de sair. As conversas do WhatsApp ficam no servidor e continuam chegando mesmo com o site fechado.</p>
+<p>Tarefas e a lista de compras são salvas no servidor quando você confirma. Se não conseguir salvar, o sistema avisa e mantém o que você digitou na tela para você tentar de novo; confira o indicador de sincronização antes de sair. As conversas do WhatsApp ficam no servidor e continuam chegando mesmo com o site fechado.</p>
 <hr />
 <h2 id="2-visao-geral">2. Visão geral</h2>
 <p>A primeira tela mostra o que merece atenção hoje:</p>
 <ul>
-<li><strong>Faixa do topo:</strong> quantas tarefas são para hoje, quantas estão atrasadas e quantos orçamentos estão abertos, com os atalhos <strong>Novo orçamento</strong> e <strong>Nova tarefa</strong>.</li>
+<li><strong>Faixa do topo:</strong> quantas tarefas são para hoje, quantas estão atrasadas e quantos itens faltam comprar, com os atalhos <strong>Nova tarefa</strong> e <strong>Lista de compras</strong>.</li>
 <li><strong>WhatsApp:</strong> "N conversas pendentes no WhatsApp". Toque para abrir a caixa de conversas.</li>
 <li><strong>Atendimentos pendentes:</strong> o mesmo número, em destaque, com a lembrança de que as conversas são separadas por assunto e prioridade.</li>
-<li><strong>Tarefas para hoje</strong>, <strong>Tarefas atrasadas</strong>, <strong>Orçamentos avaliados</strong> e <strong>Estoque baixo:</strong> quatro contadores. Toque em <strong>Ver registros</strong> para abrir a lista já filtrada.</li>
+<li><strong>Tarefas para hoje</strong>, <strong>Tarefas atrasadas</strong> e <strong>Para comprar:</strong> três contadores. Toque em <strong>Ver registros</strong> para abrir a lista já filtrada.</li>
 <li><strong>Tarefas:</strong> as próximas atividades, com a prioridade de cada uma.</li>
-<li><strong>Orçamentos aguardando:</strong> os que faltam informações ou estão em avaliação, e os produtos com estoque baixo.</li>
+<li><strong>Lista de compras:</strong> quantos itens ainda faltam comprar.</li>
 </ul>
 <p>O sino no topo junta os alertas prioritários.</p>
 <hr />
@@ -154,7 +155,37 @@ footer{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 50px;color:
 <li>O <strong>assunto</strong> (etiqueta colorida) e, quando for o caso, <strong>Prioridade alta</strong>.</li>
 <li>O resumo do que a cliente quer (a "solicitação"), escrito pela IA.</li>
 </ul>
-<p><strong>Filtros de situação:</strong> Pendentes, Não lidas, Todas e Resolvidas.</p>
+<p><strong>Filtros de situação:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Filtro</th>
+<th>Mostra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pendentes</strong></td>
+<td>Todas as conversas ainda não resolvidas.</td>
+</tr>
+<tr>
+<td><strong>Sem resposta</strong></td>
+<td>A cliente escreveu depois da sua última resposta. Uma resposta que <strong>falhou</strong>, uma mensagem <strong>automática</strong> ou uma <strong>nota interna</strong> não contam como resposta.</td>
+</tr>
+<tr>
+<td><strong>Em andamento</strong></td>
+<td>Você já respondeu (pelo sistema ou pelo celular) e a conversa ainda não foi resolvida.</td>
+</tr>
+<tr>
+<td><strong>Não lidas</strong></td>
+<td>Com mensagens que você ainda não abriu.</td>
+</tr>
+<tr>
+<td><strong>Todas</strong> e <strong>Resolvidas</strong></td>
+<td>Todas as conversas, ou só as resolvidas.</td>
+</tr>
+</tbody>
+</table></div>
 <p><strong>Assuntos:</strong> logo abaixo ficam botões com cada assunto e a quantidade de conversas. Toque num assunto para ver só aquele. <strong>Separar por assunto</strong> agrupa a lista em blocos coloridos, na ordem definida em <a href="#53-assuntos-e-prioridade">Automação → Assuntos</a>.</p>
 <p><strong>Busca:</strong> procure por nome, número ou trecho de mensagem.</p>
 <h3 id="42-assunto-e-prioridade">4.2 Assunto e prioridade</h3>
@@ -201,9 +232,9 @@ footer{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 50px;color:
 <ul>
 <li><strong>Resumo da conversa:</strong> a IA resume o que a cliente pediu e o que falta responder.</li>
 <li><strong>Sugestão de resposta:</strong> a IA escreve um rascunho no campo de resposta. Você revisa, edita e envia.</li>
-<li><strong>Orçamentos e tarefas:</strong> mostra o que já foi criado a partir da conversa. <strong>Criar orçamento</strong> e <strong>Criar tarefa</strong> levam o nome, o telefone e a origem já preenchidos.</li>
+<li><strong>Tarefas:</strong> mostra as tarefas já criadas a partir da conversa. <strong>Criar tarefa</strong> leva o nome, o telefone e a origem já preenchidos.</li>
 </ul>
-<p>No topo à direita: <strong>Resolver / Reabrir</strong> e o menu <strong>⋮</strong> (Criar orçamento, Criar tarefa, Excluir conversa).</p>
+<p>No topo à direita: <strong>Resolver / Reabrir</strong> e o menu <strong>⋮</strong> (Criar tarefa, Excluir conversa).</p>
 <aside class="callout note">
 <p><strong>Resolver</strong> só organiza a sua lista. Uma nova mensagem da cliente reabre a pendência automaticamente.</p>
 </aside>
@@ -243,6 +274,10 @@ footer{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 50px;color:
 <tr>
 <td>Copiar o texto</td>
 <td>Botão de copiar na mensagem.</td>
+</tr>
+<tr>
+<td>Usar uma mensagem pronta</td>
+<td>Digite <strong>/</strong> no campo e escolha na lista (ou continue digitando, por exemplo <strong>/valores</strong> ou <strong>/pix</strong>). Toque na mensagem, ou use as setas e <strong>Enter</strong>. Ela <strong>entra no campo e não é enviada</strong>: confira, complete (data, horário…) e envie. <strong>Esc</strong> fecha a lista.</td>
 </tr>
 </tbody>
 </table></div>
@@ -438,57 +473,27 @@ footer{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 50px;color:
 <p><strong>Dica:</strong> comece com <strong>Boas-vindas</strong> e <strong>Estou ocupada</strong>. Depois crie uma de <strong>Endereço</strong> com palavras-chave: ela responde sozinha a quem pergunta "onde fica?".</p>
 </aside>
 <hr />
-<h2 id="6-orcamentos">6. Orçamentos</h2>
-<p>Cada orçamento guarda <strong>contato</strong>, <strong>serviço</strong>, <strong>etapa</strong>, <strong>valor</strong>, <strong>contexto</strong> (histórico e o que falta saber), <strong>perguntas para a cliente</strong> e até <strong>3 fotos</strong>.</p>
-<p><strong>Etapas:</strong> Faltam informações → Em avaliação → Avaliado → Encerrado. Para marcar como <strong>Avaliado</strong>, defina o valor.</p>
-<p>Como criar:</p>
-<ul>
-<li>Pelo botão <strong>Novo orçamento</strong> (Visão geral ou Orçamentos), ou</li>
-<li>Dentro de uma conversa, com <strong>Criar orçamento</strong>: o contato e a origem já vêm preenchidos.</li>
-</ul>
-<p>Ferramentas na ficha:</p>
-<ul>
-<li><strong>Perguntas pelo WhatsApp:</strong> abre a mensagem pronta com as perguntas para você revisar e enviar.</li>
-<li><strong>Copiar perguntas:</strong> copia o texto.</li>
-<li><strong>Criar tarefa:</strong> gera um lembrete ligado ao orçamento.</li>
-<li><strong>Abrir conversa:</strong> volta para a conversa de origem.</li>
-</ul>
-<p>Use os filtros no topo para achar rápido: <strong>Todos</strong>, <strong>Em andamento</strong>, <strong>Faltam informações</strong>, <strong>Em avaliação</strong>, <strong>Avaliados</strong> e <strong>Encerrados</strong>. O botão <strong>Avaliar</strong>, em cada linha, abre a ficha. <strong>Exportar</strong> gera CSV ou PDF.</p>
-<aside class="callout note">
-<p>A definição do procedimento e do preço é sempre sua. As fotos são organizadas sem análise visual por IA.</p>
-</aside>
-<hr />
-<h2 id="7-tarefas">7. Tarefas</h2>
-<p>Lembretes com <strong>título</strong>, <strong>prazo</strong>, <strong>prioridade</strong> (Alta, Média, Baixa) e <strong>área</strong> (Atendimento, Orçamento, Estoque, Serviços ou Operação).</p>
+<h2 id="6-tarefas">6. Tarefas</h2>
+<p>Lembretes com <strong>título</strong>, <strong>prazo</strong>, <strong>prioridade</strong> (Alta, Média, Baixa) e <strong>área</strong> (Atendimento, Compras ou Operação).</p>
 <ul>
 <li>Toque no <strong>círculo</strong> para concluir. A tarefa vai para o filtro <strong>Concluídas</strong>.</li>
 <li>Filtros: <strong>Pendentes</strong>, <strong>Atrasadas</strong>, <strong>Concluídas</strong> e <strong>Todas</strong>.</li>
 <li>Prazo vencido e não concluída aparece como <strong>atraso</strong>.</li>
-<li>A tarefa pode guardar o <strong>contato</strong>, o <strong>orçamento</strong> e a <strong>conversa</strong> de origem.</li>
+<li>A tarefa pode guardar o <strong>contato</strong> e a <strong>conversa</strong> de origem.</li>
 </ul>
 <p>Crie pelo botão <strong>Nova tarefa</strong>, ou dentro de uma conversa com <strong>Criar tarefa</strong> ("Responder Maria" já vem preenchido). <strong>Exportar</strong> gera CSV ou PDF.</p>
 <hr />
-<h2 id="8-estoque">8. Estoque</h2>
-<p>Controle simples do que você tem, usa e precisa repor. Tudo é lançado à mão, quando acontece. A tela tem duas abas: <strong>Produtos</strong> (o saldo de cada um) e <strong>Movimentações</strong> (o histórico). Os botões do topo são <strong>Cadastrar produto</strong>, <strong>Registrar entrada</strong> e <strong>Registrar uso</strong>, e <strong>Exportar estoque</strong> gera CSV ou PDF.</p>
-<ol>
-<li><strong>Cadastrar produto:</strong> nome, marca, unidade (<strong>g</strong>, <strong>ml</strong> ou <strong>un</strong>), tamanho da embalagem, preço da embalagem (opcional), quantidade que você tem hoje e <strong>estoque mínimo</strong>.</li>
-<li><strong>Entrada</strong> (aparece no histórico como <em>Compra</em>): quando chega produto. O valor pago é opcional; com ele o <strong>custo médio</strong> é atualizado.</li>
-<li><strong>Uso:</strong> quando você usa o produto. <strong>Perda:</strong> quando algo se perde ou estraga. Ambos reduzem o saldo.</li>
-<li><strong>Conferir custo:</strong> informe o preço atual quando o custo aparecer como <strong>a conferir</strong>.</li>
-</ol>
-<p><strong>Custo a conferir</strong> significa que falta informação de custo: não é tratado como custo zero.</p>
-<p>Os tipos de movimento são <strong>Estoque inicial</strong>, <strong>Compra</strong>, <strong>Uso</strong>, <strong>Perda</strong> e <strong>Custo conferido</strong>. Corrigir um movimento recalcula o saldo e o custo das saídas seguintes. Produtos com saldo <strong>igual ou abaixo do mínimo</strong> aparecem como <strong>Repor</strong> e na Visão geral.</p>
-<hr />
-<h2 id="9-servicos">9. Serviços</h2>
-<p>O catálogo do ateliê: <strong>nome</strong>, <strong>descrição</strong>, <strong>duração</strong>, <strong>produtos usados</strong> e <strong>orientações antes e depois</strong> do procedimento.</p>
+<h2 id="7-lista-de-compras">7. Lista de compras</h2>
+<p>O que falta comprar para o ateliê.</p>
 <ul>
-<li>Os serviços aparecem na escolha do orçamento.</li>
-<li>As orientações ajudam a responder às clientes.</li>
-<li>Se um serviço for excluído, os orçamentos antigos guardam o nome dele.</li>
-<li><strong>Ver detalhes</strong> abre a ficha; <strong>Novo serviço</strong> cria um; <strong>Exportar</strong> gera CSV ou PDF.</li>
+<li><strong>Adicionar:</strong> escreva o item e, se quiser, uma <strong>observação</strong> (quantidade, marca, tamanho).</li>
+<li>Toque no <strong>círculo</strong> quando comprar. O item vai para o fim da lista.</li>
+<li><strong>Editar</strong> muda o nome ou a observação; <strong>Tirar da lista</strong> apaga o item.</li>
+<li><strong>Limpar comprados</strong> tira da lista, de uma vez, todos os itens já comprados.</li>
 </ul>
+<p>A quantidade de itens para comprar aparece na Visão geral e na busca. <strong>Exportar</strong> inclui a lista em CSV ou PDF.</p>
 <hr />
-<h2 id="10-configuracoes">10. Configurações</h2>
+<h2 id="8-configuracoes">8. Configurações</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -504,6 +509,10 @@ footer{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 50px;color:
 <tr>
 <td><strong>Seu ateliê</strong></td>
 <td>Como prefere ser chamada e o prazo de resposta de referência (em minutos).</td>
+</tr>
+<tr>
+<td><strong>Atalhos de mensagem</strong></td>
+<td>As mensagens prontas usadas com <strong>/</strong> na conversa: editar o texto, criar um atalho novo, excluir e <strong>Restaurar mensagens iniciais</strong> (pede confirmação, porque apaga o que você editou e criou). As 5 mensagens iniciais do ateliê existem só na conta da titular; salões convidados começam sem atalhos.</td>
 </tr>
 <tr>
 <td><strong>Sua conta</strong></td>
@@ -530,13 +539,13 @@ footer{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 50px;color:
 <h3 id="inteligencia-artificial">Inteligência artificial</h3>
 <p>A IA classifica conversas, resume e sugere respostas. Ela <strong>só sugere</strong>: nada é enviado sem você. O plano gratuito tem um limite diário; quando acaba, aparece o aviso e a IA volta no dia seguinte. Enquanto isso, o resto do sistema segue funcionando (você pode escolher o assunto à mão).</p>
 <hr />
-<h2 id="11-excluir-registros">11. Excluir registros</h2>
+<h2 id="9-excluir-registros">9. Excluir registros</h2>
 <ul>
-<li><strong>Orçamentos, tarefas, estoque, serviços:</strong> use <strong>Excluir registro</strong> no topo da tela, ou o botão <strong>Excluir</strong> dentro da ficha. Antes de apagar, o sistema mostra <strong>o que será apagado</strong> e <strong>o que só perde o vínculo</strong>, e pede a <strong>senha da conta</strong>. A exclusão é definitiva.</li>
+<li><strong>Tarefas e itens da lista de compras:</strong> use <strong>Excluir registro</strong> no topo da tela, ou o botão <strong>Excluir</strong> dentro da ficha. Antes de apagar, o sistema mostra <strong>o que será apagado</strong> e <strong>o que só perde o vínculo</strong>, e pede a <strong>senha da conta</strong>. A exclusão é definitiva.</li>
 <li><strong>Conversas e mensagens do WhatsApp:</strong> dentro da conversa, no menu <strong>⋮ → Excluir conversa</strong>, ou no ícone de lixeira de uma mensagem. Isso apaga só do sistema (veja <a href="#48-excluir-uma-conversa-ou-mensagem">Excluir uma conversa ou mensagem</a>).</li>
 </ul>
 <hr />
-<h2 id="12-dicas-de-uso">12. Dicas de uso</h2>
+<h2 id="10-dicas-de-uso">10. Dicas de uso</h2>
 <ul>
 <li><strong>Tocar fora fecha:</strong> menus, o painel de emojis, a ajuda da tela e as janelas fecham com <strong>um toque fora</strong> (ou <strong>Esc</strong> no computador).</li>
 <li><strong>Confirmação ao sair:</strong> se você escreveu algo e tentar fechar ou sair, o sistema pergunta se quer <strong>continuar editando</strong> ou <strong>descartar</strong>. Isso vale para janelas com campos preenchidos, para a página Automação com alterações e para o texto de uma nova conversa.</li>
@@ -546,7 +555,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 50px;color:
 <li><strong>Atualizar</strong> (botão na caixa de conversas) confere a conexão e as conversas na hora.</li>
 </ul>
 <hr />
-<h2 id="13-problemas-comuns">13. Problemas comuns</h2>
+<h2 id="11-problemas-comuns">11. Problemas comuns</h2>
 <h3 id="a-mensagem-da-cliente-nao-chegou">A mensagem da cliente não chegou</h3>
 <ol>
 <li>Veja o status no topo de Atendimentos: <strong>WhatsApp conectado</strong> (verde) ou <strong>Conectando…</strong>. Se estiver desconectado, abra Configurações → WhatsApp.</li>
@@ -577,7 +586,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 50px;color:
 <h3 id="digitei-uma-nota-e-a-cliente-recebeu">Digitei uma nota e a cliente recebeu?</h3>
 <p>Não. Nota interna nunca é enviada. Ela é identificada pelo balão amarelo e pelo texto "só você vê".</p>
 <hr />
-<h2 id="14-glossario">14. Glossário</h2>
+<h2 id="12-glossario">12. Glossário</h2>
 <div class="tw"><table>
 <thead>
 <tr>

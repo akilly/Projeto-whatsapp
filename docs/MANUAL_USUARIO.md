@@ -27,6 +27,8 @@ Guia completo para o dia a dia do ateliê: atender pelo WhatsApp, responder sozi
 
 Abra o endereço do ateliê no navegador, digite o **e-mail** e a **senha**. No primeiro acesso, use o link recebido por e-mail (ou o código de configuração) para criar sua senha. A senha precisa ter pelo menos 12 caracteres.
 
+O acesso fica salvo no aparelho por **30 dias**, e o prazo recomeça toda vez que você abre o sistema. Dá para criar um atalho na tela inicial do celular (no Chrome: menu ⋮ → **Adicionar à tela inicial**). Ele só pede a senha de novo se ficar 30 dias sem uso ou se você tocar em **Sair da conta**. Se o atalho abrir a tela de entrada, o sistema já leva você direto para dentro.
+
 ### Conhecer a tela
 
 | Onde | O que tem |
@@ -125,7 +127,15 @@ Cada linha mostra:
 - O **assunto** (etiqueta colorida) e, quando for o caso, **Prioridade alta**.
 - O resumo do que a cliente quer (a "solicitação"), escrito pela IA.
 
-**Filtros de situação:** Pendentes, Não lidas, Todas e Resolvidas.
+**Filtros de situação:**
+
+| Filtro | Mostra |
+|---|---|
+| **Pendentes** | Todas as conversas ainda não resolvidas. |
+| **Sem resposta** | A cliente escreveu depois da sua última resposta. Uma resposta que **falhou**, uma mensagem **automática** ou uma **nota interna** não contam como resposta. |
+| **Em andamento** | Você já respondeu (pelo sistema ou pelo celular) e a conversa ainda não foi resolvida. |
+| **Não lidas** | Com mensagens que você ainda não abriu. |
+| **Todas** e **Resolvidas** | Todas as conversas, ou só as resolvidas. |
 
 **Assuntos:** logo abaixo ficam botões com cada assunto e a quantidade de conversas. Toque num assunto para ver só aquele. **Separar por assunto** agrupa a lista em blocos coloridos, na ordem definida em [Automação → Assuntos](#53-assuntos-e-prioridade).
 
@@ -173,6 +183,7 @@ No topo à direita: **Resolver / Reabrir** e o menu **⋮** (Criar tarefa, Exclu
 | Enviar arquivo de áudio | Clipe 📎 → **Arquivo de áudio** (MP3, M4A, AAC, AMR ou OGG, até 16 MB). Áudio vai sem legenda. |
 | Responder citando | Passe o mouse (ou toque) numa mensagem e use a seta de **Responder**. A mensagem citada aparece acima do campo. |
 | Copiar o texto | Botão de copiar na mensagem. |
+| Usar uma mensagem pronta | Digite **/** no campo e escolha na lista (ou continue digitando, por exemplo **/valores** ou **/pix**). Toque na mensagem, ou use as setas e **Enter**. Ela **entra no campo e não é enviada**: confira, complete (data, horário…) e envie. **Esc** fecha a lista. |
 
 As mensagens que saem mostram o relógio enquanto aguardam o conector. Se o conector estiver fora do ar, a mensagem **fica na fila** e sai sozinha quando ele voltar.
 
@@ -323,6 +334,7 @@ A quantidade de itens para comprar aparece na Visão geral e na busca. **Exporta
 |---|---|
 | **Aparência** | Claro ou escuro suave, salvo neste aparelho. |
 | **Seu ateliê** | Como prefere ser chamada e o prazo de resposta de referência (em minutos). |
+| **Atalhos de mensagem** | As mensagens prontas usadas com **/** na conversa: editar o texto, criar um atalho novo, excluir e **Restaurar mensagens iniciais** (pede confirmação, porque apaga o que você editou e criou). As 5 mensagens iniciais do ateliê existem só na conta da titular; salões convidados começam sem atalhos. |
 | **Sua conta** | Trocar e-mail (pede a senha atual) e trocar senha (os outros aparelhos precisam entrar de novo). **Sair da conta.** |
 | **WhatsApp** | Conectar, ler o QR Code, reconectar, trocar de número e desconectar. Aqui (e só aqui) fica a chave do conector. |
 | **Conexões e acesso** | Estado da sincronização, do WhatsApp e da inteligência artificial. |

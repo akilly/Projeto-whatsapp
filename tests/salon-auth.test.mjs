@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,readdirSync} from 'node:fs';
-import {handleAuth,salonIdentity,authorizeRequest,renewSession,derive,timingEqual} from '../lib/salon-auth.mjs';
+import {handleAuth,salonIdentity,authorizeRequest,renewSession,loginRedirect,derive,timingEqual} from '../lib/salon-auth.mjs';
 import {isWebhookPath} from '../lib/whatsapp-handler.mjs';
 const owner='09ae2a95-650c-4113-8388-7df822b1c7e9',origin='https://hanne.test',env={SETUP_TOKEN:'codigo-de-configuracao-123'};
 // Cabeçalhos de plataforma enviados pelo cliente nunca podem conceder acesso fora da hospedagem original.
@@ -143,4 +143,17 @@ test('sessão dura 30 dias e renova com o uso (atalho na tela inicial não pede 
   db.sql.prepare('UPDATE salon_sessions SET expires_at=1').run();
   assert.equal(await renewSession(request,db),'');
   assert.equal(await renewSession(new Request(origin),db),'');
+});
+
+test('tela de login leva direto ao sistema quem já entrou (atalho salvo em /login)',async()=>{
+  const db=database(),cookie=(await handleAuth(req('setup',withCode),db,env)).headers.get('set-cookie').split(';')[0];
+  const open=(path,withCookie=true)=>loginRedirect(new Request(origin+path,{headers:withCookie?{cookie}:{}}),db);
+  assert.equal(await open('/login'),origin+'/');
+  // Sem sessão, ou com link de acesso/troca de e-mail, a tela abre normalmente.
+  assert.equal(await open('/login',false),null);
+  assert.equal(await open('/login?acesso=abc'),null);
+  assert.equal(await open('/login?email=abc'),null);
+  // Sessão vencida ou encerrada ao sair: pede login.
+  db.sql.prepare('UPDATE salon_sessions SET expires_at=1').run();
+  assert.equal(await open('/login'),null);
 });

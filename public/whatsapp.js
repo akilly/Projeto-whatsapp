@@ -1,9 +1,25 @@
 /** Caixa WhatsApp no estilo do aplicativo: lista com prévia, não lidas, busca e assuntos; conversa com bolhas,
  * respostas citadas, emojis, áudio gravado na hora e Enter para enviar. Recursos das notas internas: assunto
- * editável, solicitação da cliente em destaque, resumo e sugestão da IA, orçamentos e tarefas ligados.
+ * editável, solicitação da cliente em destaque, resumo e sugestão da IA, tarefas ligadas.
  * Atualização: a tela espera por novidades no servidor (/updates) e redesenha só o que mudou, sem substituir
  * o campo de resposta. Rascunhos ficam só em memória.
  */
+/**
+ * Filtros da caixa. "Sem resposta": a cliente escreveu depois da sua última resposta. "Em andamento": você respondeu
+ * depois da última mensagem da cliente e a conversa ainda não foi resolvida. last_reply (do servidor) só conta respostas
+ * suas que não falharam; mensagens automáticas e notas internas não contam.
+ */
+export const WA_FILTERS=[['open','Pendentes'],['unanswered','Sem resposta'],['progress','Em andamento'],['unread','Não lidas'],['all','Todas'],['resolved','Resolvidas']];
+export function answered(t){return !t.last_inbound||String(t.last_reply||'')>String(t.last_inbound);}
+export function matchesFilter(t,filter){
+  if(filter==='all')return true;
+  if(filter==='resolved')return !!t.resolved;
+  if(t.resolved)return false;
+  if(filter==='unread')return t.unread>0;
+  if(filter==='unanswered')return !answered(t);
+  if(filter==='progress')return answered(t);
+  return true;
+}
 export function createWhatsAppUI(helpers) {
   const { esc,btn,field,openForm,modal,closeModal,toast,validate,isExample,confirmLeaving,onPending,aiRun,aiContext,onCreate,related,openAutomation,openSettings }=helpers;
   const aiState=new Map();
@@ -97,12 +113,12 @@ export function createWhatsAppUI(helpers) {
   /** Esqueleto estável: barra, lista (busca, filtros e assuntos) e conversa. */
   function shell() {
     const chip=(label,value,attr='filter')=>`<button type="button" class="wz-chip" data-action="wa-${attr}" data-value="${esc(value)}" aria-pressed="false">${label}</button>`;
-    return `<section class="wz" aria-label="Atendimento pelo WhatsApp"><div class="wz-toolbar"><div id="wa-status" class="wz-status" role="status" aria-live="polite"></div><div class="wz-toolbar-actions"><div class="wz-busy" role="group" aria-label="Mensagem automática de ocupada"><span class="wz-busy-label" title="Quando ligada, a cliente que disser o que precisa recebe o aviso de que você responde assim que possível.">Estou ocupada</span><div class="theme-control wz-seg"><button type="button" data-action="wa-busy" data-value="false" aria-pressed="true" class="active">Desligada</button><button type="button" data-action="wa-busy" data-value="true" aria-pressed="false">Ligada</button></div></div>${openAutomation?action('Automação','automation','text sm'):''}${action('Atualizar','refresh','secondary sm')}</div></div><div id="wa-error" class="notice red" role="alert" hidden></div><a id="wa-session" class="btn secondary" href="/" target="_top" hidden>Entrar novamente · copie seu rascunho antes</a><div class="wz-inbox card"><aside class="wz-list" aria-label="Conversas"><div class="wz-list-head"><div class="wz-list-title"><h3>Conversas</h3><span id="wa-pending" class="small muted"></span></div><label class="wz-search">${svg(IC.search)}<span class="sr-only">Buscar conversa</span><input type="search" data-wa-input="search" placeholder="Buscar nome, número ou mensagem" autocomplete="off"></label><div class="wz-chips" role="group" aria-label="Situação">${chip('Pendentes','open')}${chip('Não lidas','unread')}${chip('Todas','all')}${chip('Resolvidas','resolved')}</div><div id="wa-cats" class="wz-chips wz-cats" role="group" aria-label="Assunto"></div><button type="button" class="wz-group-toggle" data-action="wa-group" aria-pressed="true">Separar por assunto</button></div><div id="wa-contacts" class="wz-contacts"></div><div id="wa-more-threads"></div></aside><section class="wz-thread" id="wa-thread"><div class="wz-empty"></div></section></div><p class="small muted wa-footnote">Horários de Brasília. Resolver organiza sua lista; uma nova mensagem reabre a pendência. Enter envia; Shift+Enter quebra a linha.</p></section>`;
+    return `<section class="wz" aria-label="Atendimento pelo WhatsApp"><div class="wz-toolbar"><div id="wa-status" class="wz-status" role="status" aria-live="polite"></div><div class="wz-toolbar-actions"><div class="wz-busy" role="group" aria-label="Mensagem automática de ocupada"><span class="wz-busy-label" title="Quando ligada, a cliente que disser o que precisa recebe o aviso de que você responde assim que possível.">Estou ocupada</span><div class="theme-control wz-seg"><button type="button" data-action="wa-busy" data-value="false" aria-pressed="true" class="active">Desligada</button><button type="button" data-action="wa-busy" data-value="true" aria-pressed="false">Ligada</button></div></div>${openAutomation?action('Automação','automation','text sm'):''}${action('Atualizar','refresh','secondary sm')}</div></div><div id="wa-error" class="notice red" role="alert" hidden></div><a id="wa-session" class="btn secondary" href="/" target="_top" hidden>Entrar novamente · copie seu rascunho antes</a><div class="wz-inbox card"><aside class="wz-list" aria-label="Conversas"><div class="wz-list-head"><div class="wz-list-title"><h3>Conversas</h3><span id="wa-pending" class="small muted"></span></div><label class="wz-search">${svg(IC.search)}<span class="sr-only">Buscar conversa</span><input type="search" data-wa-input="search" placeholder="Buscar nome, número ou mensagem" autocomplete="off"></label><div class="wz-chips" role="group" aria-label="Situação">${WA_FILTERS.map(([value,label])=>chip(label,value)).join('')}</div><div id="wa-cats" class="wz-chips wz-cats" role="group" aria-label="Assunto"></div><button type="button" class="wz-group-toggle" data-action="wa-group" aria-pressed="true">Separar por assunto</button></div><div id="wa-contacts" class="wz-contacts"></div><div id="wa-more-threads"></div></aside><section class="wz-thread" id="wa-thread"><div class="wz-empty"></div></section></div><p class="small muted wa-footnote">Horários de Brasília. Resolver organiza sua lista; uma nova mensagem reabre a pendência. Enter envia; Shift+Enter quebra a linha.</p></section>`;
   }
   /** Conversas do filtro atual, já com a busca aplicada. */
   function visible(){
     const q=search.trim().toLowerCase(),digits=q.replace(/\D/g,'');
-    return threads.filter(t=>(filter==='all'||(filter==='resolved'?t.resolved:filter==='unread'?t.unread>0:!t.resolved))
+    return threads.filter(t=>matchesFilter(t,filter)
       &&(!category||(category==='__none'?!t.ai_category||t.ai_intent===0:t.ai_category===category&&t.ai_intent!==0))
       &&(!q||[t.name,t.savedName,t.profileName,t.last_preview,t.ai_request].some(v=>String(v||'').toLowerCase().includes(q))||(digits.length>=3&&String(t.peer).replace(/\D/g,'').includes(digits))));
   }
@@ -117,13 +133,13 @@ export function createWhatsAppUI(helpers) {
   /** Lista agrupada por assunto (na ordem do painel Automação) ou corrida por data. */
   function listHTML(){
     const list=visible();
-    if(!list.length)return `<p class="wz-list-empty">${loading&&!threads.length?'Carregando conversas…':error?'Não foi possível atualizar. Use Atualizar para conferir.':search?'Nenhuma conversa encontrada.':filter==='open'?'Nenhuma pendência. Tudo respondido!':'Nenhuma conversa neste filtro.'}</p>`;
+    if(!list.length)return `<p class="wz-list-empty">${loading&&!threads.length?'Carregando conversas…':error?'Não foi possível atualizar. Use Atualizar para conferir.':search?'Nenhuma conversa encontrada.':filter==='open'?'Nenhuma pendência. Tudo respondido!':filter==='unanswered'?'Nenhuma cliente esperando resposta.':filter==='progress'?'Nenhuma conversa em andamento. Ela aparece aqui depois que você responde e até marcar como resolvida.':'Nenhuma conversa neste filtro.'}</p>`;
     if(!grouped||category)return list.map(item).join('');
     const groups=[...categories().map(c=>({name:c.name,color:c.color,items:list.filter(t=>subjectOf(t)===c.name)})),{name:'Sem assunto ainda',color:'none',items:list.filter(t=>!subjectOf(t)||!categories().some(c=>c.name===t.ai_category))}].filter(g=>g.items.length);
     return groups.map(g=>`<section class="wz-group" aria-label="${esc(g.name)}"><h4 class="wz-group-title cat-${g.color}"><span class="wz-dot"></span>${esc(g.name)}<span class="wz-group-count">${g.items.length}</span></h4>${g.items.map(item).join('')}</section>`).join('');
   }
   function catsHTML(){
-    const base=threads.filter(t=>filter==='all'||(filter==='resolved'?t.resolved:filter==='unread'?t.unread>0:!t.resolved));
+    const base=threads.filter(t=>matchesFilter(t,filter));
     const count=name=>base.filter(t=>name==='__none'?!subjectOf(t):subjectOf(t)===name).length;
     const chip=(label,value,color)=>`<button type="button" class="wz-chip cat cat-${color}" data-action="wa-category" data-value="${esc(value)}" aria-pressed="${category===value}"><span class="wz-dot"></span>${esc(label)}<span class="wz-chip-count">${value?count(value):base.length}</span></button>`;
     return chip('Todos os assuntos','','gray')+categories().filter(c=>count(c.name)).map(c=>chip(c.name,c.name,c.color)).join('')+(count('__none')?chip('Sem assunto','__none','none'):'');
